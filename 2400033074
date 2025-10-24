@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Attendance Tracker</title>
+    <style>
+        /* Basic CSS for presentation */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .counter {
+            padding: 10px;
+            background-color: #e0f7fa;
+            color: #00bcd4;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .present {
+            background-color: #e6ffe6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Attendance Tracker 🧑‍🎓</h2>
+
+    <div class="counter">
+        Total Present: <span id="present-count">0</span> / <span id="total-count">0</span>
+    </div>
+
+    <div id="student-list">
+        </div>
+</div>
+
+<script>
+    // Data (similar to the React component's initial state)
+    const studentsData = [
+        { id: 1, name: "Alice Johnson", isPresent: false },
+        { id: 2, name: "Bob Smith", isPresent: false },
+        { id: 3, name: "Charlie Brown", isPresent: false },
+        { id: 4, name: "Diana Prince", isPresent: false },
+    ];
+
+    const studentList = document.getElementById('student-list');
+    const presentCountSpan = document.getElementById('present-count');
+    const totalCountSpan = document.getElementById('total-count');
+
+    // 1. Render the initial list
+    function renderStudents() {
+        studentList.innerHTML = ''; // Clear existing list
+        totalCountSpan.textContent = studentsData.length;
+
+        studentsData.forEach(student => {
+            const listItem = document.createElement('div');
+            listItem.className = 'student-item';
+            listItem.id = `student-${student.id}`;
+
+            if (student.isPresent) {
+                listItem.classList.add('present');
+            }
+
+            listItem.innerHTML = `
+                <span>${student.name}</span>
+                <label>
+                    Present
+                    <input type="checkbox" data-id="${student.id}" ${student.isPresent ? 'checked' : ''}>
+                </label>
+            `;
+            studentList.appendChild(listItem);
+        });
+        updateCount(); // Initial count update
+    }
+
+    // 2. Update the counter display
+    function updateCount() {
+        const count = studentsData.filter(s => s.isPresent).length;
+        presentCountSpan.textContent = count;
+    }
+
+    // 3. Handle checkbox change events
+    studentList.addEventListener('change', (event) => {
+        if (event.target.type === 'checkbox') {
+            const studentId = parseInt(event.target.dataset.
